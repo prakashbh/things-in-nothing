@@ -1,40 +1,123 @@
-html {
+:root {
   color-scheme: light;
-  background: #fff;
-  color: #242424;
+  --paper: #fff;
+  --ink: #2c2622;
+  --muted: #65564d;
+  --orange: #a13e14;
+  --link: #31584d;
+  --rule: #eadbd1;
+  --tint: #fcf4ec;
+  background: var(--paper);
+  color: var(--ink);
   font: 100% / 1.65 Georgia, "Times New Roman", serif;
 }
+
 body { margin: 0; }
+
 main {
   max-width: 41rem;
   margin-inline: auto;
-  padding: clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 5vw, 2rem) 4rem;
+  padding: clamp(1rem, 5vw, 3rem) clamp(1.15rem, 5vw, 2rem) 4rem;
 }
-.cover { padding-block: clamp(2rem, 8vw, 5rem); }
+
+.cover {
+  padding-block: clamp(1.5rem, 6vw, 4rem) clamp(2rem, 7vw, 4rem);
+}
+
+.cover::before,
+article.reading::after {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  background: url("musical-notes.png") center / contain no-repeat;
+}
+
+.cover::before { margin-block-end: .85rem; }
+article.reading::after { margin: 2.25rem auto 0; }
+
 h1, h2, h3, p { margin-block: 0; }
-h1, h2, h3 { line-height: 1.15; font-weight: normal; }
-h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); }
-.cover h1 { font-size: clamp(2.85rem, 10vw, 5.5rem); letter-spacing: -.045em; }
-h2 { font-size: 1.9rem; }
-h3 { font-size: 1.35rem; }
-.byline { margin-block-start: .9rem; color: #555; font-size: 1.2rem; }
-.reading { font-size: 1.2rem; overflow-wrap: anywhere; }
-.reading :is(h1, h2, p) + p { margin-block-start: 1rem; }
-.reading .location { margin-block-start: 1.75rem; font-size: 1.3rem; }
-a { color: #365747; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid #365747; outline-offset: .2rem; }
-#contents, .chapter-nav {
-  margin-block-start: 3rem;
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid #ddd;
+h1, h2, h3 {
+  color: var(--orange);
+  font-weight: normal;
+  line-height: 1.16;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
+
+h1 { font-size: clamp(2rem, 1.45rem + 2.8vw, 3.65rem); }
+.cover h1 {
+  font-size: clamp(2.65rem, 1.4rem + 6vw, 5.25rem);
+  letter-spacing: -.04em;
+  text-wrap: wrap;
+}
+
+h2 { font-size: clamp(1.55rem, 1.35rem + 1vw, 1.95rem); }
+h3 { font-size: 1.35rem; }
+.byline { margin-block-start: .65rem; color: var(--muted); font-size: 1.125rem; }
+.reading {
+  font-size: clamp(1.125rem, 1.055rem + .35vw, 1.25rem);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.reading :is(h1, h2, p) + p { margin-block-start: .95em; }
+.reading .location { margin-block-start: 1.65em; font-size: 1.3rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { color: var(--orange); }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: .15rem; }
+
+#contents, .chapter-nav {
+  margin-block-start: 2.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+
 .part-list { margin-block-start: 1.5rem; }
-.part-list ul { list-style: none; margin: .5rem 0 0; padding: 0; }
-.part-list a { display: inline-block; padding-block: .2rem; }
-.book-nav, .chapter-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.book-nav { margin-block-end: 2.5rem; }
-.chapter-nav a[rel="next"] { margin-inline-start: auto; }
-.part-opening { margin-block-end: 2.75rem; }
-.part-name { font-size: 1.4rem; }
+.part-list ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.part-list li + li { border-block-start: 1px solid var(--rule); }
+
+.part-list a, .book-nav a, .chapter-nav a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .4rem;
+}
+
+.book-nav, .chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  justify-content: space-between;
+  font: .9375rem / 1.45 system-ui, sans-serif;
+}
+
+.book-nav { margin-block-end: 1.65rem; border-block-end: 1px solid var(--rule); }
+.chapter-nav a {
+  flex: 1 1 12rem;
+  padding-inline: .85rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--tint);
+}
+
+.part-opening {
+  margin-block-end: 2rem;
+  padding: .85rem 1rem;
+  border-inline-start: 2px solid var(--orange);
+  background: var(--tint);
+}
+
+.part-name { color: var(--orange); font-size: 1.25rem; }
+.part-opening .verse { margin-block-start: .4rem; }
 .verse { font-style: italic; }
-.scene-break { text-align: center; }
+.scene-break { text-align: center; color: var(--orange); }
+
+@media (max-width: 35rem) {
+  .chapter-nav a { flex-basis: 100%; }
+}
+
+@media print {
+  .book-nav, .chapter-nav { display: none; }
+}
