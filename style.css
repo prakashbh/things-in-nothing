@@ -209,3 +209,11 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: .15rem; }
 .reader-contact { margin-block-start: 2rem; }
 
 .contents-end { margin-block-start: 1.25rem; }
+
+.closing-cover {
+  display: block;
+  width: min(72%, 14rem);
+  height: auto;
+  margin: 1.75rem auto 0;
+  border-radius: .25rem;
+}
