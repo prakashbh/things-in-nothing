@@ -62,10 +62,25 @@ article.reading::after { margin: 2.25rem auto 0; }
   letter-spacing: .04em;
 }
 
-.cover-link {
+.cover-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem .75rem;
   margin-block-start: 1.5rem;
-  font-size: 1rem;
 }
+
+.cover-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding-inline: .85rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+}
+
+.cover-link:first-child { background: var(--tint); }
 
 h1, h2, h3, p { margin-block: 0; }
 h1, h2, h3 {
@@ -98,19 +113,55 @@ a { color: var(--link); text-underline-offset: .2em; }
 a:hover { color: var(--orange); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: .15rem; }
 
-#contents, .chapter-nav {
+.chapter-nav {
   margin-block-start: 2.5rem;
   padding-block-start: 1.25rem;
   border-block-start: 1px solid var(--rule);
 }
 
-.part-list { margin-block-start: 1.5rem; }
-.part-list ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.part-list {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: start;
+  margin-block-start: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: .5rem;
+}
+
+.part-list h2 {
+  align-self: stretch;
+  padding: .8rem 1rem;
+  background: var(--tint);
+  border-radius: .5rem 0 0 .5rem;
+  font-size: 1.5rem;
+}
+
+.part-list ul { list-style: none; margin: 0; padding: .25rem .75rem; }
 .part-list li + li { border-block-start: 1px solid var(--rule); }
+.part-list a {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  column-gap: .75rem;
+  padding-inline: .4rem;
+  text-decoration: none;
+}
+
+.part-list a:hover { background: var(--tint); text-decoration: underline; }
+.part-list .unnumbered-entry {
+  display: flex;
+  padding-inline-start: calc(.4rem + 2ch + .75rem);
+  font-style: italic;
+}
+
+.chapter-number {
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-nav a, .chapter-nav a { display: flex; }
 
 .part-list a, .book-nav a, .chapter-nav a {
   box-sizing: border-box;
-  display: flex;
   align-items: center;
   min-height: 44px;
   padding-block: .4rem;
@@ -147,6 +198,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: .15rem; }
 
 @media (max-width: 35rem) {
   .chapter-nav a { flex-basis: 100%; }
+  .part-list { grid-template-columns: minmax(0, 1fr); }
+  .part-list h2 { border-radius: .5rem .5rem 0 0; }
 }
 
 @media print {
