@@ -36,6 +36,37 @@ article.reading::after {
 .cover::before { margin-block-end: .85rem; }
 article.reading::after { margin: 2.25rem auto 0; }
 
+.cover {
+  min-height: calc(100vh - 8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.author-photo {
+  width: min(12rem, 48vw);
+  aspect-ratio: 1;
+  margin-block-start: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 28%;
+  border: 1px solid var(--rule);
+}
+
+.published-date {
+  margin-block-start: .35rem;
+  color: var(--muted);
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+
+.cover-link {
+  margin-block-start: 1.5rem;
+  font-size: 1rem;
+}
+
 h1, h2, h3, p { margin-block: 0; }
 h1, h2, h3 {
   color: var(--orange);
