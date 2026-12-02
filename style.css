@@ -152,3 +152,5 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: .15rem; }
 @media print {
   .book-nav, .chapter-nav { display: none; }
 }
+
+.reader-contact { margin-block-start: 2rem; }
